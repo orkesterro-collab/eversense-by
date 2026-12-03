@@ -231,8 +231,11 @@ def render_installation_guide(guide, page, href, literal_html=None):
     guide_css = 'ev-install-guide'
     if guide.get('factory_pdf'):
         guide_css += ' ev-install-guide--factory'
-        pdf = _link(guide['factory_pdf'], page, href, 'ev-install-source-link')
-        source = '<div class="ev-install-source">' + pdf + '</div>'
+        primary_link = guide['factory_pdf']
+        if page == 'installation-glue.html':
+            guide_css += ' ev-install-guide--glue'
+            primary_link = {'url': '#bonding', 'label': 'К нанесению клея ↓'}
+        source = '<div class="ev-install-source">' + _link(primary_link, page, href, 'ev-install-source-link') + '</div>'
         toc_body = '<details open><summary>Содержание инструкции</summary>' + toc_list + '</details>'
     toc = '<nav class="ev-install-toc" aria-label="Содержание статьи">' + toc_body + '</nav>' if contents else ''
 

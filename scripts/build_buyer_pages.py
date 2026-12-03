@@ -78,10 +78,13 @@ def write_page(page, title, lead, body, page_type='', collection='', hero_action
     extra_version = '20261127postcard' if page_type == 'contacts' else VERSION
     if page == 'installation-underlay.html':
         extra_version = '20261127literal'
+    elif page == 'installation-glue.html':
+        extra_version = '20261203glue'
     extra_assets = '\n'.join(f'<link rel="stylesheet" href="{href("assets/"+file,page)}?v={extra_version}">' if file.endswith('.css') else f'<script src="{href("assets/"+file,page)}?v={extra_version}" defer></script>' for file in extras)
     is_installation_hub = page == 'installation.html'
     if is_installation_hub:
         extra_assets += f'\n<link rel="stylesheet" href="{href("assets/installation-hub.css", page)}?v=20261128hub1">'
+    if is_installation_hub or page == 'installation-glue.html':
         font_links = f'<link href="{href("assets/vendor/fonts/manrope.css", page)}" rel="stylesheet">'
     else:
         font_links = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n'
@@ -242,7 +245,7 @@ def water_resistance_page():
 def installation_pages():
     for key, page in [('installation', 'installation.html'), ('underlay', 'installation-underlay.html'), ('glue', 'installation-glue.html'), ('methods', 'installation-methods.html')]:
         guide = INSTALLATION_GUIDES[key]
-        literal = (ROOT / 'content/installation-underlay.html.in').read_text() if key == 'underlay' else None
+        literal = (ROOT / 'content' / f'{page}.in').read_text() if key in ('underlay', 'glue') else None
         body = render_installation_guide(guide, page, href, literal_html=literal)
         write_page(page, guide['title'], guide['lead'], body, 'installation')
 

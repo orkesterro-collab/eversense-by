@@ -254,3 +254,18 @@
 .ev-literal-cover p {margin:0}
 .ev-literal-cover :is(p,a:not(.ev-literal-cover-image)) {font-size:clamp(13px,2vw,16px)}
 .ev-literal-content :is(.ev-factory-arrows,.ev-factory-arrow) {list-style:none}
+
+.ev-install-guide--glue .ev-literal-gallery figcaption {
+  margin-top:8px;
+  font-size:14px;
+  line-height:1.55;
+  color:#5f574f;
+}
+.ev-install-guide--glue .ev-literal-extras :is(ul,ol) {margin-block:10px}
+.ev-install-guide--glue .ev-literal-extras li + li {margin-top:6px}
+.ev-install-guide--glue .ev-literal-extras :is(p,li,th,td) {overflow-wrap:anywhere}
+@media(max-width:760px) {
+  .ev-install-guide--glue .ev-literal-extras .ev-install-table tbody td {
+    grid-template-columns:minmax(5.5em,.8fr) minmax(0,1.4fr);
+  }
+}
